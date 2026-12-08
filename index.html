@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nelson Ogbonna</title>
+<meta name="description" content="Nelson Ogbonna: physiologist, writer and operations professional based in Lagos, Nigeria.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout concept: the front of a house. A roof, then a wall of doors, one per area of work.
+   Opening a door swings it back, lights the room, and shows what is inside in the panel below. */
+:root{
+  --bg:#EEF1EC; --surface:#F8FAF6; --ink:#15211C; --muted:#4D5D55; --line:#C9D3CB;
+  --roof:#1C3B33; --roof-ink:#EAF2EC; --wall:#DCE4DC;
+  --door:#2C5A4B; --door-edge:#1F433A; --knob:#F2B84B;
+  --glow:#F2B84B; --glow-soft:#FFE6A8; --glow-deep:#C98A2B; --accent:#1F6F54;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --text:"Newsreader",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1512; --surface:#151F1A; --ink:#E7EEE8; --muted:#9FB2A7; --line:#27372F;
+    --roof:#0A110E; --roof-ink:#E7EEE8; --wall:#1B2822;
+    --door:#3D7C67; --door-edge:#2B5949; --knob:#F2B84B;
+    --accent:#6CC3A1; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1512; --surface:#151F1A; --ink:#E7EEE8; --muted:#9FB2A7; --line:#27372F;
+  --roof:#0A110E; --roof-ink:#E7EEE8; --wall:#1B2822;
+  --door:#3D7C67; --door-edge:#2B5949; --knob:#F2B84B;
+  --accent:#6CC3A1; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:18px;line-height:1.55}
+.page{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--display);font-size:.95rem;color:var(--muted)}
+.top b{color:var(--ink);font-weight:700}
+.hero{padding-block:44px 28px}
+.kicker{font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--muted);margin:0 0 6px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(3.2rem,13vw,6.6rem);line-height:.95;margin:0 0 18px;letter-spacing:-.02em}
+.lede{font-family:var(--display);font-weight:500;font-size:clamp(1.25rem,4.4vw,1.75rem);line-height:1.25;margin:0 0 14px;text-wrap:balance}
+.sub{max-width:62ch;margin:0;color:var(--muted)}
+
+.house{margin-top:8px}
+.roof{position:relative;height:clamp(64px,13vw,118px);margin-inline:-8px;clip-path:polygon(0 100%,50% 0,100% 100%);
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 13px),var(--roof)}
+.walls{background:var(--wall);padding:20px;border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:0}
+.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}
+@media (max-width:700px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.door-btn{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.frame{position:relative;display:block;width:100%;max-width:170px;margin-inline:auto;aspect-ratio:3/4;border-radius:80px 80px 3px 3px;overflow:hidden;
+  border:3px solid var(--door-edge);background:var(--roof);perspective:520px}
+.lit{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(circle at 50% 72%,var(--glow-soft),var(--glow) 55%,var(--glow-deep))}
+.door{position:absolute;inset:0;background:var(--door);transform-origin:left center;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.door::before{content:"";position:absolute;inset:14% 18% 40%;border:2px solid rgba(255,255,255,.2);border-radius:60px 60px 3px 3px}
+.door::after{content:"";position:absolute;right:13%;top:56%;width:10px;height:10px;border-radius:50%;background:var(--knob)}
+.door-btn:hover .door{transform:rotateY(-14deg)}
+.door-btn[aria-expanded="true"] .lit{opacity:1}
+.door-btn[aria-expanded="true"] .door{transform:rotateY(-70deg)}
+.door-btn:focus-visible .frame{outline:3px solid var(--accent);outline-offset:3px}
+.name{display:block;font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.15}
+.what{display:block;font-size:.88rem;color:var(--muted);line-height:1.25}
+.door-btn[aria-expanded="true"] .name{text-decoration:underline;text-decoration-color:var(--glow);text-decoration-thickness:3px;text-underline-offset:4px}
+
+.panel{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--glow);border-radius:6px;padding:26px 22px 8px;scroll-margin-top:16px}
+.panel h2{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.1;margin:0 0 4px}
+.panel .tag{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;color:var(--muted);margin:0 0 14px}
+.panel .intro{font-style:italic;font-size:1.12rem;max-width:58ch;margin:0 0 18px}
+.entry{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 22px;padding-block:15px;border-top:1px solid var(--line)}
+.when{font-family:var(--display);font-size:.88rem;color:var(--muted);line-height:1.35}
+.role{font-family:var(--display);font-weight:700;font-size:1.06rem;line-height:1.25;margin:0}
+.org{margin:0;color:var(--muted);font-size:.98rem}
+.text{margin:6px 0 0;max-width:64ch}
+.text a{font-weight:600}
+@media (max-width:620px){.entry{grid-template-columns:minmax(0,1fr)}.walls{padding:16px}}
+
+.desk{margin-top:44px;padding:26px 22px;border:1px solid var(--line);border-radius:6px;background:var(--surface);scroll-margin-top:16px}
+.desk h2{font-family:var(--display);font-size:1.7rem;margin:0 0 6px}
+.desk p{margin:0 0 12px;max-width:60ch}
+.mail{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mail code{font-family:var(--display);font-size:1.05rem;font-weight:500;user-select:all;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);overflow-wrap:anywhere}
+.copy{font:inherit;font-family:var(--display);font-size:.9rem;padding:7px 14px;border-radius:4px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.copy:hover{background:var(--accent);color:var(--bg)}
+.copy:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.note{font-size:.92rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top"><b>Nelson Chidera Ogbonna</b><span>Lagos, Nigeria</span></header>
+
+  <section class="hero">
+    <p class="kicker">Front door</p>
+    <h1>Come in.</h1>
+    <p class="lede">I'm Nelson Ogbonna. Physiologist. Writer. Operations Professional.</p>
+    <p class="sub">Human physiology graduate (CGPA 4.04/5.0, Second Class Upper), serving my NYSC year in Lagos. This house has seven rooms, one for each part of my work. Open a door to see what is inside.</p>
+  </section>
+
+  <section class="house" aria-label="The house">
+    <div class="roof" aria-hidden="true"></div>
+    <div class="walls"><ul class="doors" id="doors"></ul></div>
+  </section>
+
+  <section class="panel" id="panel" aria-live="polite" tabindex="-1"></section>
+
+  <section class="desk" id="desk">
+    <h2>The front desk</h2>
+    <p>For roles, projects, collaborations and invitations to speak, write to me directly.</p>
+    <div class="mail"><code id="email">pnelsonogbonna@gmail.com</code><button class="copy" id="copy" type="button">Copy email</button></div>
+    <p class="note" style="margin-top:14px">I write as @pcnelsonogbonna on X, LinkedIn and Medium. My fiction and essays are on <a href="https://pcnelsonogbonna.substack.com" target="_blank" rel="noopener">Substack</a>.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var rooms=[
+   {id:'study',name:'The Study',what:'Writing',tag:'Writing',
+    intro:'Writing came first. It is where I think, and it runs through every other room in this house.',
+    entries:[
+     {role:'Diary of a Madman',org:'Fiction on Substack',when:'From July 2026',text:'Short second-person fiction, tagged #thediaryofamadman.',link:{href:'https://pcnelsonogbonna.substack.com',label:'Read on Substack'}},
+     {role:'Member, National Editorial Board',org:'SPAN',when:'2024/2025',text:'Wrote news, research and academic articles, and gathered chapter updates from the PROs of SPAN schools for the magazine.'},
+     {role:'Editorial Board Member, writer and graphic designer',org:'FECAMDS AE-FUNAI',when:'October 2023 to December 2026',text:'Writing and graphic design for the chapter.'},
+     {role:'Report Writer, News Editor and Broadcaster',org:'NYSC Orientation Broadcasting Service, Ondo State camp',when:'8 to 24 November 2026',text:'Worked with a seven-person writing team on daily camp reports, compiled the 3 p.m. and 7 p.m. news bulletins and presented them. Also covered volleyball matches.'},
+     {role:'Media Team, written homilies',org:'NFCS AE-FUNAI',when:'May 2023 to September 2025',text:'Wrote homilies and sent them to students.'},
+     {role:'Member, Writing Guild',org:'One Youth Global',when:'',text:'Writing alongside my communications role.'},
+     {role:'Reading that shaped me',org:'',when:'',text:'Ocean Vuong, James Baldwin, Chimamanda Ngozi Adichie, Teju Cole, Zadie Smith and Ben Okri.'}
+    ]},
+   {id:'laboratory',name:'The Laboratory',what:'Physiology and research',tag:'Physiology and research',
+    intro:'My training is in how the body works. I learned it in lecture halls, on hospital units and in a research lab.',
+    entries:[
+     {role:'BSc Human Physiology',org:'Alex Ekwueme Federal University Ndufu-Alike, Ikwo',when:'2025',text:'Second Class Upper Division, CGPA 4.04/5.00.'},
+     {role:'Final-year project',org:'',when:'Defended October 2025',text:'Impact of Phoenix dactylifera fruit extract on the brain levels of apoptotic regulatory protein biomarkers of high-fat-fructose diet alloxan-induced diabetic rats.'},
+     {role:'SIWES',org:'Federal Teaching Hospital II, Abakaliki',when:'July to November 2024',text:'Supervised rotations through the ECG, Holter ECG, 2D echocardiography, haemodialysis, PCV and EEG units.'},
+     {role:'Research team member',org:'Lassa fever systematic review',when:'',text:'Team member on a review of chronic sequelae, long-term quality of life and post-recovery care models for Lassa fever survivors. I contributed editing and supporting tasks. Registered on PROSPERO: CRD420261467548.'},
+     {role:'Good Clinical Practice',org:'TRREE research ethics training',when:'',text:'Modules 1 to 4 (including GCP, E6(R3) 2025), module 5.3 and the Nigeria-specific module.'},
+     {role:'Corps Member (NYSC)',org:'Atlantis Pediatric Hospital, Lekki, Lagos',when:'2026/27',text:'Serving my national service year at a paediatric and maternal care hospital.'},
+     {role:'Medical outreach volunteer',org:'FECAMDS National Annual Medical Outreach, Ohovbe, Benin City',when:'14 June 2026',text:'Assisted in the dental section and set up equipment.'}
+    ]},
+   {id:'office',name:'The Office',what:'Operations',tag:'Operations',
+    intro:'I keep work moving: clients, timelines, records and people.',
+    entries:[
+     {role:'Director of Operations and Research Writer/Assistant',org:'John and Judith Analytics Ltd.',when:'October 2023 to present',text:'Coordinate daily operations, client communication and project timelines for a research support and training firm in medical, health and biological sciences. Support research materials and manage the firm’s social media.'},
+     {role:'Manager',org:'CELCYP NIG LTD',when:'2022 to present',text:'Run a digital skills training and computer services centre, including Microsoft Office instruction.'},
+     {role:'Training and Technology Administrator',org:'ITN Distribution Campaign',when:'30 October to 12 December 2026',text:'Trained more than 20 field personnel and supported tracking of net-card issuance data, attendance records and team scheduling.'},
+     {role:'Partnerships Lead',org:'NAPSAM Project',when:'2026 to present',text:'Lead partnerships for a platform for Nigerian physiology students.'},
+     {role:'Field Enumerator',org:'UBEC / NPA, Ebonyi State',when:'May to June 2022',text:'Collected field data over two months and ranked among the top five performers.'}
+    ]},
+   {id:'studio',name:'The Studio',what:'Design and media',tag:'Design and media',
+    intro:'Words need a shape. I design the page, the post and the announcement around them.',
+    entries:[
+     {role:'Graphic Designer, National Publicity Board',org:'FECAMDS Nigeria',when:'2024/25 and 2025/26',text:'Designed for the national body.'},
+     {role:'Social Media Manager',org:'John and Judith Analytics',when:'Present',text:'Run the firm’s LinkedIn, Instagram, X and Facebook page.'},
+     {role:'Communications Team Member',org:'One Youth Global',when:'March 2026 to present',text:'Prepare captions, media outreach packages and school correspondence for youth debate programmes.'},
+     {role:'Communications Team Member',org:'Y4RED Initiative',when:'July 2024 to February 2025',text:'Created content, contributed to the content calendar and wrote articles, alongside weekly school visits.'},
+     {role:'Writer, graphic designer and correspondent',org:'SofaDonDo creative team',when:'October 2023 to present',text:'Asked to manage the X handle and coordinate weekly X Spaces. Role accepted.'},
+     {role:'Media and publicity',org:'NFCS AE-FUNAI',when:'May 2023 to September 2025',text:'Photography, publicity, FEDWAS LIVE updates and games commentary during federation week. In 2025, as part of the media and publicity sub-committee, helped sign up businesses to subscribe to the federation week brochure.'},
+     {role:'Association rebrand',org:'FEDWAS',when:'2024 to 2025',text:'Built the association’s presence on Facebook, X and Medium and led a full rebrand.'}
+    ]},
+   {id:'hall',name:'The Hall',what:'Leadership and community',tag:'Leadership and community',
+    intro:'Most of what I have built, I built with other people.',
+    entries:[
+     {role:'President',org:'Federation Writers Association (FEDWAS), NFCS AE-FUNAI',when:'2024 to 2025',text:'Led the association, ran a creative writing competition with 61 entries, and coordinated judging, prize distribution and sponsorship outreach.'},
+     {role:'Director of Academic Planning',org:'BAMSSA, AE-FUNAI',when:'2024/2025',text:'Created The Erudite Society, an opportunities platform for students and graduates. Organised tutorials and a faculty symposium, set up six student-led clubs, supported an online academic library and ran a post-election needs assessment.'},
+     {role:'Director of Academic Planning',org:'SPAN AE-FUNAI Chapter',when:'2024/2025',text:'Hosted an academic symposium and an anonymous online forum for student questions, and organised a free CPR training for more than 25 attendees.'},
+     {role:'Assistant General Secretary',org:'FECAMDS AE-FUNAI',when:'2024/2025',text:'Also served on the National Academic Board and chapter executive in 2023/2024.'},
+     {role:'Memberships',org:'',when:'',text:'Nigeria Federation of Catholic Students (NFCS) and, currently, the National Association of Catholic Corpers.'}
+    ]},
+   {id:'podium',name:'The Podium',what:'Debate and teaching',tag:'Debate and teaching',
+    intro:'I like a room where people have to think out loud, and I like helping them do it.',
+    entries:[
+     {role:'Debater',org:'NFCS AE-FUNAI, 20th Anniversary Debate Championship',when:'2 August 2025',text:'Represented the chapter with a co-debater and finished third.'},
+     {role:'Organiser, Word War',org:'BAMSSA, AE-FUNAI',when:'2024/2025',text:'With the debate director, organised an inter-departmental quiz and debate competition.'},
+     {role:'Trainer',org:'ITN Distribution Campaign',when:'October to December 2026',text:'Trained more than 20 household mobilisers, supervisors, crowd controllers, health educators and recorders.'},
+     {role:'Teacher',org:'Y4RED Initiative',when:'July 2024 to February 2025',text:'Visited schools every Friday, taught children on some days and told visual stories.'},
+     {role:'Instructor',org:'CELCYP NIG LTD',when:'2022 to present',text:'Practical computer instruction, including Microsoft Office.'},
+     {role:'Youth debate programmes',org:'One Youth Global',when:'March 2026 to present',text:'Support the programmes through communications and school outreach.'}
+    ]},
+   {id:'shelf',name:'The Trophy Shelf',what:'Awards and certificates',tag:'Awards and certificates',
+    intro:'Recognition from the people I worked with, and the training behind the work.',
+    entries:[
+     {role:'National award for contributions to the growth of FECAMDS Nigeria',org:'FECAMDS Nigeria',when:'2025/26 administrative year',text:''},
+     {role:'Award of Honour and Recognition, Pillar of the Prayer Board',org:'FECAMDS AE-FUNAI',when:'December 2025',text:''},
+     {role:'Certificate of Excellence',org:'BAMSSA AE-FUNAI',when:'December 2025',text:''},
+     {role:'Rising Star Award',org:'SofaDonDo Volunteer Awards, Ebonyi Chapter',when:'2024',text:''},
+     {role:'Most Active FECAMDSite',org:'FECAMDS AE-FUNAI Chapter',when:'December 2024',text:''},
+     {role:'Certificates and training',org:'',when:'2024 to 2025',text:'TRREE research ethics (including Good Clinical Practice). Climate Finance and Grant Writing, GHAF (October 2024). Sustainable Tech (July 2024). Youth Leadership Development Programme 2024, LEAP Africa. SofaDonDo Virtual Conference on advocacy and a career in media (September 2025).'}
+    ]}
+  ];
+
+  var doors=document.getElementById('doors');
+  var panel=document.getElementById('panel');
+  var buttons={};
+
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+
+  rooms.forEach(function(r){
+    var li=el('li');
+    var b=el('button','door-btn');
+    b.type='button';
+    b.setAttribute('aria-expanded','false');
+    b.setAttribute('aria-controls','panel');
+    var frame=el('span','frame');
+    frame.appendChild(el('span','lit'));
+    frame.appendChild(el('span','door'));
+    b.appendChild(frame);
+    b.appendChild(el('span','name',r.name));
+    b.appendChild(el('span','what',r.what));
+    b.addEventListener('click',function(){show(r.id,true);});
+    li.appendChild(b);
+    doors.appendChild(li);
+    buttons[r.id]=b;
+  });
+
+  var desk=el('li');
+  var db=el('button','door-btn');
+  db.type='button';
+  var df=el('span','frame');
+  df.appendChild(el('span','lit'));
+  df.appendChild(el('span','door'));
+  db.appendChild(df);
+  db.appendChild(el('span','name','The Front Desk'));
+  db.appendChild(el('span','what','Contact'));
+  db.addEventListener('click',function(){document.getElementById('desk').scrollIntoView({behavior:'smooth',block:'start'});});
+  desk.appendChild(db);
+  doors.appendChild(desk);
+
+  function show(id,fromClick){
+    var r=rooms.filter(function(x){return x.id===id;})[0];
+    if(!r){r=rooms[0];id=r.id;}
+    Object.keys(buttons).forEach(function(k){buttons[k].setAttribute('aria-expanded',k===id?'true':'false');});
+    panel.textContent='';
+    panel.appendChild(el('h2','',r.name));
+    panel.appendChild(el('p','tag',r.tag));
+    panel.appendChild(el('p','intro',r.intro));
+    r.entries.forEach(function(en){
+      var row=el('div','entry');
+      row.appendChild(el('div','when',en.when));
+      var body=el('div');
+      body.appendChild(el('p','role',en.role));
+      if(en.org)body.appendChild(el('p','org',en.org));
+      if(en.text||en.link){
+        var t=el('p','text',en.text||'');
+        if(en.link){
+          if(en.text)t.appendChild(document.createTextNode(' '));
+          var a=el('a','',en.link.label);a.href=en.link.href;a.target='_blank';a.rel='noopener';
+          t.appendChild(a);
+        }
+        body.appendChild(t);
+      }
+      row.appendChild(body);
+      panel.appendChild(row);
+    });
+    if(fromClick){
+      try{history.replaceState(null,'','#'+id);}catch(e){}
+      panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    }
+  }
+
+  function fromHash(){
+    var h=(location.hash||'').replace('#','');
+    show(h||'study',false);
+  }
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+
+  var copy=document.getElementById('copy');
+  copy.addEventListener('click',function(){
+    var mail=document.getElementById('email');
+    function fallback(){
+      var range=document.createRange();range.selectNodeContents(mail);
+      var sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+      copy.textContent='Selected. Press copy';
+    }
+    try{
+      navigator.clipboard.writeText(mail.textContent).then(function(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy email';},1800);},fallback);
+    }catch(e){fallback();}
+  });
+})();
+</script>
+</body>
+</html>
